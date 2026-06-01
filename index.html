@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample animation</title>
+    <link rel="stylesheet" href="67-67.css">
+</head>
+<body>
+
+<main>
+<article>
+  <h1 split-by="letter" letter-animation="breath" >67 </h1>
+  <h2>How fast can 67 go</h2>
+</article>
+
+<section>
+    <div class="slider-row">
+        <span>Fast</span>
+        <input min="100" max="2400" value="1200" type="range">
+        <span>Slow</span>
+    </div>
+</section>
+
+
+</main>
+
+<script>
+const slider = document.querySelector('input[type="range"]');
+const root = document.documentElement;
+
+function splitTexT(node) {
+    const text = node.textContent;
+    node.innerHTML = "";
+
+    [...text].forEach((char, i) => {
+const span = document.createElement("span");
+span.textContent = char;
+span.style.setProperty("--index", i);
+node.appendChild(span);
+    });
+}
+
+document.querySelectorAll("[split-by]").forEach(splitTexT);
+
+function setSpeed() {
+    root.style.setProperty("--speed", slider.value + "ms");
+}
+
+setSpeed();
+slider.addEventListener("input", setSpeed);
+
+</script>
+
+</body>
+
